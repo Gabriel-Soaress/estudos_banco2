@@ -7,7 +7,9 @@ Pasta com o plano de estudos, guias práticos, listas e materiais de aula para a
 ## 📚 Roteiro de Estudos da P2
 
 * **[`CRONOGRAMA_ESTUDOS_P2.md`](./CRONOGRAMA_ESTUDOS_P2.md):** Cronograma completo de Quarta (09/12) a Segunda (14/12), conciliando o concurso na Quinta e Sexta e deixando Sábado e Domingo exclusivos para Banco.
-* **[`DIA_1_TRIGGERS_E_MUTATING.md`](./DIA_1_TRIGGERS_E_MUTATING.md):** 👉 **Comece por aqui (Hoje — Quarta)!** Guia direto ao ponto de **Triggers + Mutating Table (`ORA-04091`) resolvido com View Espelho (`INSTEAD OF`)** — Molde A e Molde B — mais **4 exercícios práticos no `TRE_`**.
+* **[`DIA_1_TRIGGERS_E_MUTATING.md`](./DIA_1_TRIGGERS_E_MUTATING.md):** Guia direto ao ponto de **Triggers + Mutating Table (`ORA-04091`) resolvido com View Espelho (`INSTEAD OF`)** + **3 Casos Reais no `TRE_`**.
+* **[`DIA_2_CURSORES_E_LISTA1.md`](./DIA_2_CURSORES_E_LISTA1.md):** 👉 **Dia 2 (Cursores + Lista 1)!** Os 4 modelos do professor (`WHILE`, `LOOP/EXIT`, `FOR`, com parâmetro/`%ROWTYPE`, automatizado e encadeado) + mapa de dicas dos 14 exercícios da Lista 1.
+* **[`LISTA1_DDL_DML.sql`](./LISTA1_DDL_DML.sql):** Script pronto (`CREATE TABLE` + `INSERT`s) de `DEPARTAMENTOS` e `EMPREGADOS` para testar a Lista 1 no SQL Developer.
 
 ---
 
