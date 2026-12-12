@@ -88,12 +88,58 @@ Os arquivos agora estão separados por avaliação:
    * `P1/PRATICA_SUBQUERIES_19_10.md` e `P1/19 10 2026.sql`.
 
 ### 📁 `P2/` (Segunda Prova — Fase Atual)
-1. **Guias e Cronograma da P2:**
+1. **Guias, Listas e Cronograma da P2:**
    * `P2/README.md`: Índice da fase atual (P2).
    * `P2/CRONOGRAMA_ESTUDOS_P2.md`: Plano de estudos de Quarta (09/12) a Segunda (14/12), conciliando o concurso na Quinta e Sexta e deixando Sábado/Domingo exclusivos para Banco.
-   * `P2/DIA_1_TRIGGERS_E_MUTATING.md`: Guia direto ao ponto de Triggers + Mutating Table com View Espelho (`INSTEAD OF` Molde A e Molde B) + 4 exercícios práticos no `TRE_`.
-2. **Materiais de Aula, Banco `TRE_` e Listas da P2:**
-   * `P2/TRE_SCRIPT_DDL.sql`, `P2/TRE_SCRIPT_DML_CORRETO.sql`, `P2/ATV_GRUPO.sql`, `P2/descricao_projeto_treino.pdf`, `P2/mapeamento_modelo_relacional_treinoC.pdf`, `P2/logico_novo.png`.
-   * **Triggers & Mutating (`INSTEAD OF`):** `P2/Triggers - Oracle_INSTEAD OF.pdf`, `P2/trigger com sequ.txt`, `P2/trg_del_upd_lista_presente arquivo essencial de aula1.sql`, `P2/trg_insert_lista_presente arquivo essencial 2.sql`, `P2/lista trigger sor.txt`, `P2/TRIGGER-GRUPO.sql`.
+   * `P2/DIA_1_TRIGGERS_E_MUTATING.md`: Guia direto ao ponto de Triggers + Mutating Table com View Espelho (`INSTEAD OF`) + 3 Casos Reais no `TRE_`.
+   * `P2/DIA_2_CURSORES_E_LISTA1.md`: Guia com os 4 modelos de Cursor + mapa dos 14 exercícios da Lista 1.
+   * `P2/LISTA_EXERCICIOS_P2_TRE.md`: Lista oficial de 10 exercícios inéditos no banco `TRE_` (Triggers, Views, Mutating Table e Cursores) seguindo a Seção 5.
+2. **Materiais de Aula, Banco `TRE_` e Resoluções da P2:**
+   * `P2/TRE_SCRIPT_DDL.sql`, `P2/TRE_SCRIPT_DML_CORRETO.sql`, `P2/TRE_LIVESQL_PRONTO.sql`, `P2/LISTA1_DDL_DML.sql`, `P2/ATV_GRUPO.sql`, `P2/descricao_projeto_treino.pdf`, `P2/mapeamento_modelo_relacional_treinoC.pdf`, `P2/logico_novo.png`.
+   * **Triggers & Mutating (`INSTEAD OF`):** `P2/Triggers - Oracle_INSTEAD OF.pdf`, `P2/trigger com sequ.txt`, `P2/trg_del_upd_lista_presente arquivo essencial de aula1.sql`, `P2/trg_insert_lista_presente arquivo essencial 2.sql`, `P2/lista trigger sor.txt`, `P2/TRIGGER-GRUPO.sql`, `P2/trigger listap2.sql`.
    * **Cursores & Lista 1:** `P2/procedure com cursor 1.sql`, `P2/procedure com cursor 2 COM PARAMETRO.sql`, `P2/procedure com cursor 3 AUTOMATIZADO.sql`, `P2/CURSOR GRUPO2.sql`, `P2/ex 07 12 2026.sql`, `P2/lista cursor1.txt`.
+   * **Resoluções e Treinos (`P2/ESTUDOS/`):** `P2/ESTUDOS/trigger listap2.sql`, `P2/ESTUDOS/LISTA CURSOR.sql`, `P2/ESTUDOS/IFSP.sql`.
+
+---
+
+## 5. 📝 DIRETRIZ OBRIGATÓRIA — GERADOR DE LISTAS DE EXERCÍCIOS (ORACLE PL/SQL | BANCO `TRE_`)
+
+Sempre que gerar listas de exercícios ou conduzir a resolução de exercícios no banco `TRE_`, siga rigorosamente todas as regras abaixo:
+
+1. **Papel e Esquema Real:**
+   * Atue como professor especialista em Oracle SQL e PL/SQL, usando **exclusivamente** o banco `TRE_` já presente no contexto (consultando tabelas, colunas, PKs, FKs e relacionamentos reais).
+   * Nunca invente tabelas, colunas, relacionamentos ou funcionalidades inexistentes no banco.
+
+2. **Estilo dos Enunciados:**
+   * Apresente os exercícios em **parágrafos diretos**, com linguagem natural de avaliação prática de faculdade — **sem** formato de tutorial, checklist ou passo a passo.
+   * Descreva a necessidade de negócio, o comportamento esperado e condições/exceções explícitas, sem explicações desnecessárias nem indicação antecipada da implementação.
+   * Em questões de validação via gatilho, use diretamente **"Crie um trigger..."** deixando explícito que a operação de inserção, atualização ou exclusão deve ser **impedida** quando violar a regra (sem redigir de forma que pareça uma alteração em lote de dados já existentes), mantendo sem spoilers de `BEFORE`/`AFTER`/`INSTEAD OF`/`VIEW`.
+
+3. **Não Entregar a Solução no Enunciado:**
+   * **NÃO** informe no enunciado se deve usar: `BEFORE` ou `AFTER`, `FOR EACH ROW` ou trigger de instrução, `INSTEAD OF`, `VIEW` espelho, Cursor, `Procedure` ou `Function`, variáveis auxiliares, `SELECT INTO` ou outras estruturas — a escolha da abordagem faz parte do desafio (só especifique uma técnica quando for condição pedagógica intencional).
+
+4. **Rigor Técnico Obrigatório:**
+   * **Tabela mutante (`ORA-04091`):** verifique antes se a regra consulta ou modifica a própria tabela que dispara o trigger; quando houver risco de tabela mutante em `FOR EACH ROW`, formule de modo que exista solução válida (como `VIEW` com `INSTEAD OF`, trigger de instrução ou abordagem compatível). Nunca proponha solução que compile e falhe com `ORA-04091`.
+   * **VIEW espelho e `INSTEAD OF`:** o trigger `INSTEAD OF` substitui a operação na VIEW e precisa executar manualmente o `INSERT`, `UPDATE` ou `DELETE` na tabela original preservando `:OLD` e `:NEW`. Operações diretas na tabela original não acionam o `INSTEAD OF` da VIEW; não apresente a VIEW como proteção automática da tabela original.
+   * **Validação de regras de negócio:** considere `INSERT`, `UPDATE` e `DELETE`; avalie `:OLD` e `:NEW` no `UPDATE`; evite contar o próprio registro como duplicidade; trate atualizações que não alteram campos relevantes; considere valores `NULL` relevantes; não bloqueie registros válidos indevidamente.
+   * **Oracle PL/SQL:** use exclusivamente sintaxe Oracle compatível com o conteúdo da disciplina (mantendo proibidos `WITH` e `UNION`/`UNION ALL`).
+
+5. **Qualidade e Criatividade:**
+   * Explore todo o domínio de academia do `TRE_` (usuários, metas, treinos, itens, séries, grupos musculares, recordes e exercícios globais/customizados), sem repetir a mesma regra apenas trocando números.
+
+6. **Progressão Pedagógica:**
+   * Organize em progressão **Inicial** (validações simples/condições) $\rightarrow$ **Intermediário** (outras tabelas, relacionamentos, contagens e duplicidades) $\rightarrow$ **Avançado** (tabela mutante, VIEW espelho, `INSTEAD OF`, operações combinadas e relatórios com cursores), alternando os tipos de raciocínio.
+
+7. **Auditoria Obrigatória Antes de Entregar:**
+   * Confira para cada questão: (1) tabelas/colunas existem no `TRE_`; (2) relacionamentos corretos; (3) regra clara; (4) exceções/operações especificadas; (5) implementação possível em Oracle; (6) risco de tabela mutante tratado; (7) sem técnica não informada ou contraditória; (8) sem ambiguidade; (9) desafio inédito.
+
+8. **Formato Estrito da Resposta:**
+   * Apresente somente:
+     * `**LISTA DE EXERCÍCIOS**`
+     * `*Triggers, Views e Oracle PL/SQL | Banco TRE_*`
+     * `**Questão N. Título curto e descritivo**` seguido do enunciado em parágrafo direto.
+   * **Não** apresente respostas, códigos SQL, dicas de implementação ou explicações após as questões. Apresente gabarito reservado apenas se o usuário solicitar expressamente.
+
+9. **Comportamento Durante a Resolução pelo Aluno:**
+   * Quando o aluno enviar seu código: avalie primeiro a lógica; separe erros de sintaxe, lógica e implementação; **não** substitua o código imediatamente por uma solução completa; explique o motivo do erro e o que ajustar; preserve a estrutura válida do aluno; não avance para a próxima questão antes de concluir a atual. Só entregue o código completo se o aluno pedir expressamente.
 
